@@ -78,6 +78,23 @@
             background: var(--teal-glow) !important;
             color: var(--navy) !important;
         }
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            z-index: 200;
+        }
+        .mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+        }
 
         /* ── HERO ── */
         .hero {
@@ -432,8 +449,30 @@
 
         /* ── RESPONSIVE ── */
         @media (max-width: 700px) {
-            nav { padding: 1rem 1.5rem; }
+            /* backdrop-filter would trap the fixed menu inside the nav bar */
+            nav {
+                padding: 1rem 1.5rem;
+                background: rgba(11, 29, 46, 0.97);
+                backdrop-filter: none;
+            }
             .nav-links { display: none; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(11, 29, 46, 0.97);
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                z-index: 150;
+            }
+            .nav-links.active a {
+                font-size: 1.1rem;
+                color: var(--white);
+            }
+            .nav-links.active a.nav-cta { color: var(--navy) !important; }
+            .mobile-toggle { display: flex; }
             .hero { padding: 8rem 1.5rem 3rem; }
             .rates-section { padding: 1.5rem 1rem 4rem; }
             .rates-table thead th { padding: 1rem 1rem 0.75rem; font-size: 0.65rem; }
@@ -461,6 +500,9 @@
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="index.html#contact" class="nav-cta">Get a Quote</a></li>
         </ul>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
 
     <!-- HERO -->
@@ -591,6 +633,15 @@
     </footer>
 
     <script>
+        // Mobile nav
+        const navLinks = document.querySelector('.nav-links');
+        document.getElementById('mobileToggle').addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
         function calculate() {
             const len = parseFloat(document.getElementById('boatLength').value);
             const rate = parseFloat(document.getElementById('planSelect').value);
