@@ -1141,12 +1141,12 @@
                 document.getElementById('tempValue').innerHTML = temp.toFixed(1) + '<span>&deg;F</span>';
                 document.getElementById('tempTime').textContent = reading.t;
 
-                // Month-aware labels: Oct–Dec the water is cooling, so say "Late Season"
+                // Month-aware labels: Oct–Feb the water is cooling or cold, so say "Late Season"
                 // instead of "Early"/"Peak". Month taken from the NOAA reading (station local time).
                 const month = parseInt((reading.t || '').slice(5, 7), 10) || (new Date().getMonth() + 1);
-                const cooling = month >= 10;
+                const cooling = month >= 10 || month <= 2;
                 let season = '';
-                if (temp < 45)           season = 'Off-Season &middot; Growth Dormant';
+                if (temp < 50)           season = 'Off-Season &middot; Growth Dormant';
                 else if (cooling)        season = temp < 55
                                              ? 'Late Season &middot; Growth Slowing'
                                              : 'Late Season &middot; Fouling Active';
