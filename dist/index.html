@@ -85,19 +85,29 @@
             transition: background 0.3s !important;
         }
         .nav-cta:hover { background: var(--sea) !important; }
-        .mobile-toggle {
+        .mobile-toggle, .nav-rates {
             display: none;
-            flex-direction: column;
-            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 0.8rem;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            text-decoration: none;
             cursor: pointer;
+        }
+        .mobile-toggle {
+            background: rgba(11,29,46,0.6);
+            color: var(--white);
+            border: 2px solid var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             z-index: 200;
         }
-        .mobile-toggle span {
-            width: 24px;
-            height: 2px;
-            background: var(--white);
-            transition: all 0.3s;
-        }
+        .nav-rates { background: var(--white); color: var(--navy); margin-left: auto; margin-right: 0.5rem; }
 
         /* ── HERO ── */
         .hero {
@@ -860,8 +870,9 @@
         }
 
         @media (max-width: 700px) {
-            nav { padding: 1rem 1.5rem; }
-            nav.scrolled { padding: 0.8rem 1.5rem; }
+            nav { padding: 0.8rem 1rem; }
+            nav.scrolled { padding: 0.6rem 1rem; }
+            .nav-logo { font-size: 1.25rem; white-space: nowrap; }
             .nav-links { display: none; }
             .nav-links.active {
                 display: flex;
@@ -875,11 +886,15 @@
                 z-index: 150;
             }
             .nav-links.active a {
-                font-size: 1.1rem;
+                font-size: 1.5rem;
+                padding: 0.6rem 1.5rem;
                 color: var(--white);
             }
             .mobile-toggle { display: flex; }
+            nav.scrolled .nav-rates { display: flex; }
+            @media (max-width: 385px) { .nav-logo { font-size: 1.05rem; } .mobile-toggle, .nav-rates { padding: 0 0.55rem; font-size: 0.9rem; } }
             section { padding: 4rem 1.5rem; }
+            .services-grid { grid-template-columns: 1fr !important; }
             .stat-row { gap: 1.5rem; }
             .area-locations {
                 flex-direction: column;
@@ -934,9 +949,8 @@
             <li><a href="#area">Area</a></li>
             <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
-        <div class="mobile-toggle" id="mobileToggle" onclick="toggleNav()">
-            <span></span><span></span><span></span>
-        </div>
+        <a href="pricing.html" class="nav-rates">Dive Rates</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()">Menu</button>
     </nav>
 
     <!-- HERO -->
@@ -1101,15 +1115,19 @@
         });
 
         // Mobile nav
+        function setNav(open) {
+            document.getElementById('navLinks').classList.toggle('active', open);
+            const t = document.getElementById('mobileToggle');
+            t.textContent = open ? 'Close' : 'Menu';
+            t.setAttribute('aria-expanded', String(open));
+        }
         function toggleNav() {
-            document.getElementById('navLinks').classList.toggle('active');
+            setNav(!document.getElementById('navLinks').classList.contains('active'));
         }
 
         // Close mobile nav on link click
         document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('navLinks').classList.remove('active');
-            });
+            link.addEventListener('click', () => setNav(false));
         });
 
         // Scroll reveal

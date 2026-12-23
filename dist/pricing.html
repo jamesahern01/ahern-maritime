@@ -80,20 +80,22 @@
         }
         .mobile-toggle {
             display: none;
-            flex-direction: column;
-            gap: 5px;
-            padding: 0;
-            background: none;
-            border: none;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 0.8rem;
+            border-radius: 4px;
+            background: rgba(11,29,46,0.6);
+            color: var(--white);
+            border: 2px solid var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             cursor: pointer;
             position: relative;
             z-index: 200;
-        }
-        .mobile-toggle span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--white);
         }
 
         /* ── HERO ── */
@@ -451,7 +453,7 @@
         @media (max-width: 700px) {
             /* backdrop-filter would trap the fixed menu inside the nav bar */
             nav {
-                padding: 1rem 1.5rem;
+                padding: 0.6rem 1rem;
                 background: rgba(11, 29, 46, 0.97);
                 backdrop-filter: none;
             }
@@ -468,7 +470,8 @@
                 z-index: 150;
             }
             .nav-links.active a {
-                font-size: 1.1rem;
+                font-size: 1.5rem;
+                padding: 0.6rem 1.5rem;
                 color: var(--white);
             }
             .nav-links.active a.nav-cta { color: var(--navy) !important; }
@@ -494,15 +497,12 @@
     <!-- NAV -->
     <nav>
         <a href="index.html" class="nav-brand">Ahern Maritime</a>
-        <ul class="nav-links">
-            <li><a href="index.html#about">About</a></li>
+        <ul class="nav-links" id="navLinks">
             <li><a href="index.html#services">Services</a></li>
             <li><a href="#pricing">Dive Rates</a></li>
             <li><a href="index.html#contact" class="nav-cta">Get a Quote</a></li>
         </ul>
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
-        </button>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
     </nav>
 
     <!-- HERO -->
@@ -624,7 +624,6 @@
     <footer>
         <span class="foot-brand">Ahern Maritime</span>
         <ul class="foot-links">
-            <li><a href="index.html#about">About</a></li>
             <li><a href="index.html#services">Services</a></li>
             <li><a href="#pricing">Dive Rates</a></li>
             <li><a href="index.html#contact">Contact</a></li>
@@ -635,11 +634,15 @@
     <script>
         // Mobile nav
         const navLinks = document.querySelector('.nav-links');
-        document.getElementById('mobileToggle').addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
+        const menuBtn = document.getElementById('mobileToggle');
+        function setNav(open) {
+            navLinks.classList.toggle('active', open);
+            menuBtn.textContent = open ? 'Close' : 'Menu';
+            menuBtn.setAttribute('aria-expanded', String(open));
+        }
+        menuBtn.addEventListener('click', () => setNav(!navLinks.classList.contains('active')));
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => navLinks.classList.remove('active'));
+            link.addEventListener('click', () => setNav(false));
         });
 
         function calculate() {
